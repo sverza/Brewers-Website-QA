@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "$GITHUB_REPOSITORY" = "sverza/Brewers-Website-QA"
+test "$1" = api
+if [[ "$*" != *"repos/sverza/Brewers-Website-QA/pages/builds"* ]]; then exit 94; fi
+if [[ "$*" == *"builds/latest"* ]]; then
+  # The workflow captures stderr; emit diagnostics only into a separate file.
+  # Do not mix the simulated API status with unrelated logging.
+fi
+# Run the real API unless injecting a specific observable transport failure.
+if [[ "$*" == *"builds/latest"* ]]; then
+  case "$QA_FAULT" in
+    get503_once) if [ ! -e "$RUNNER_TEMP/get-once" ]; then touch "$RUNNER_TEMP/get-once"; echo 'HTTP 503 (QA injected)' >&2; exit 1; fi;;
+    get503_persistent) echo 'HTTP 503 (QA injected)' >&2; exit 1;;
+    get404) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo 'HTTP 404 (QA injected)' >&2; exit 1; fi;;
+    old_build) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "built 1111111111111111111111111111111111111111"; exit 0; fi;;
+    errored_build) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "errored $("$QA_REAL_GIT" rev-parse HEAD)"; exit 0; fi;;
+    advance_during_get) if [ ! -e "$RUNNER_TEMP/qa-advanced" ]; then bash qa/advance.sh >&2; fi;;
+    lost_post_stale) if [ -e "$RUNNER_TEMP/post-made" ] && [ ! -e "$RUNNER_TEMP/stale-once" ]; then touch "$RUNNER_TEMP/stale-once"; echo "built 1111111111111111111111111111111111111111"; exit 0; fi;;
+  esac
+elif [[ "$*" == *"POST"* ]]; then
+  touch "$RUNNER_TEMP/post-made"
+  if [[ "$QA_FAULT" == lost_post* ]]; then
+    "$QA_REAL_GH" "$@" >/dev/null
+    echo 'QA injected lost POST response' >&2
+    exit 1
+  fi
+  if [ "$QA_FAULT" = advance_during_post ]; then
+    "$QA_REAL_GH" "$@"
+    bash qa/advance.sh >&2
+    exit 0
+  fi
+fi
+exec "$QA_REAL_GH" "$@"

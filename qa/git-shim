@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "$GITHUB_REPOSITORY" = "sverza/Brewers-Website-QA"
+case "$QA_FAULT:$1" in
+  advance_before_get:ls-remote) bash qa/advance.sh >&2;;
+  push_race:push) if [ ! -e "$RUNNER_TEMP/qa-advanced" ]; then bash qa/advance.sh >&2; fi;;
+  push_rejected:push) echo 'QA injected persistent rejected push' >&2; exit 1;;
+esac
+exec "$QA_REAL_GIT" "$@"

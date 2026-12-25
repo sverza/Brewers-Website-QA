@@ -1,0 +1,45 @@
+name: QA fake sport
+on:
+  workflow_dispatch:
+    inputs:
+      hold:
+        type: choice
+        options: ['0','45','90']
+        default: '45'
+      fail_pages:
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: public-static-publication
+  cancel-in-progress: false
+  queue: max
+jobs:
+  publish:
+    if: github.repository == 'sverza/Brewers-Website-QA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: QA hold and synthetic write
+        env:
+          HOLD: ${{ inputs.hold }}
+          FAIL: ${{ inputs.fail_pages }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "QA_WRITE_START $(date -u +%FT%TZ) sport $GITHUB_RUN_ID"
+          case "$HOLD" in 0|45|90) sleep "$HOLD";; *) exit 1;; esac
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p qa-events
+          echo "synthetic sport $GITHUB_RUN_ID" > qa-events/sport-$GITHUB_RUN_ID.txt
+          git add qa-events
+          git commit -m "QA synthetic sport [skip ci]"
+          git push origin HEAD:main
+          echo "QA_WRITE_END $(date -u +%FT%TZ)"
+          if [ "$FAIL" = true ]; then echo 'QA injected Pages failure after actual token push'; exit 1; fi
+          gh api --method POST repos/$GITHUB_REPOSITORY/pages/builds

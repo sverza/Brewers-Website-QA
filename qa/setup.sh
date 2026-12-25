@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$GITHUB_REPOSITORY" = "sverza/Brewers-Website-QA"
-if [ "$QA_FAULT" = none ]; then exit 0; fi
+
 mkdir -p "$RUNNER_TEMP/qa-shims"
 cp qa/gh-shim "$RUNNER_TEMP/qa-shims/gh"
 cp qa/git-shim "$RUNNER_TEMP/qa-shims/git"

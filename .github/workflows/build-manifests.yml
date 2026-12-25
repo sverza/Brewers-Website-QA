@@ -44,7 +44,7 @@ on:
         default: '0'
       qa_fault:
         type: choice
-        options: ['none','get503_once','get503_persistent','get404','lost_post','lost_post_stale','old_build','errored_build','advance_before_get','advance_during_get','advance_during_post','push_race','push_rejected']
+        options: ['none','get503_once','get503_persistent','get404','lost_post','lost_post_stale','old_build','errored_build','advance_before_get','advance_during_get','advance_during_post','push_race','push_rejected','denied_post']
         default: 'none' 
   # QA: schedule intentionally omitted; only pushes and explicit dispatch.
 
@@ -247,6 +247,7 @@ jobs:
       - name: Verify runner encoder
         if: always()
         run: |
+          if [ -e "$RUNNER_TEMP/qa-api-calls" ]; then cat "$RUNNER_TEMP/qa-api-calls"; fi
           if command -v ffmpeg; then
             ffmpeg -version | head -n 1
             ffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'libwebp'

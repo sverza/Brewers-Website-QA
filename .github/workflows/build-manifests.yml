@@ -45,7 +45,7 @@ on:
         default: '0'
       qa_fault:
         type: choice
-        options: ['none','get503_once','get503_persistent','get404','lost_post','lost_post_stale','old_build','errored_build','advance_before_get','advance_during_get','advance_during_post','push_race','push_rejected','denied_post','proof_legacy_errored','proof_failed_deployment','proof_wrong_bytes','proof_advance','proof_api_unavailable']
+        options: ['none','get503_once','get503_persistent','get404','lost_post','lost_post_stale','old_build','errored_build','advance_before_get','advance_during_get','advance_during_post','push_race','push_rejected','denied_post','proof_legacy_errored','proof_failed_deployment','proof_wrong_bytes','proof_advance','proof_api_unavailable','proof_http_base']
         default: 'none' 
   # QA: schedule intentionally omitted; only pushes and explicit dispatch.
 

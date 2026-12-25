@@ -94,10 +94,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def verify_bytes(base, target, present, absent):
     parsed = urllib.parse.urlsplit(base)
-    require(parsed.scheme == "https" and parsed.hostname and not parsed.username
+    require(parsed.scheme in ("http", "https") and parsed.hostname and not parsed.username
             and not parsed.password and not parsed.query and not parsed.fragment,
             "unexpected Pages URL")
     require(parsed.port in (None, 443), "unexpected Pages port")
+    # La metadata Pages può riportare http per un dominio personalizzato anche se HTTPS funziona.
+    # La verifica usa sempre TLS e non segue redirect.
+    base = parsed._replace(scheme="https").geturl()
     opener = urllib.request.build_opener(NoRedirect())
     total = 0
 

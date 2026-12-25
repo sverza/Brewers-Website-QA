@@ -24,6 +24,9 @@ if [[ "$*" == *"builds/latest"* ]]; then
     advance_during_get) if [ ! -e "$RUNNER_TEMP/qa-advanced" ]; then bash qa/advance.sh >&2; fi;;
     lost_post_stale) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "built 1111111111111111111111111111111111111111"; exit 0; fi; if [ -e "$RUNNER_TEMP/post-made" ] && [ ! -e "$RUNNER_TEMP/stale-once" ]; then touch "$RUNNER_TEMP/stale-once"; echo "built 1111111111111111111111111111111111111111"; exit 0; fi;;
   esac
+elif [[ "$2" == "repos/sverza/Brewers-Website-QA/pages" ]] && [ "$QA_FAULT" = proof_http_base ]; then
+  "$QA_REAL_GH" "$@" | jq '.html_url |= sub("^https:";"http:")'
+  exit 0
 elif [[ "$2" == *"/deployments?"* ]]; then
   if [ "$QA_FAULT" = proof_api_unavailable ]; then echo 'HTTP 503 (QA injected)' >&2; exit 1; fi
 elif [[ "$2" == *"/statuses?"* ]]; then

@@ -10,6 +10,17 @@
    "qa-moved-1600-1f00d0ba-1c67fac884.webp": "bbe6f51d2da4f67135f1c52e04415dae91bb77708be2093ba7e7b86b180ae949"
   }
  },
+ "images/storia/QA.JPG": {
+  "h": "59c1978bd308af7c663538e0996489782ec23c78a46b2a96892836bcc7b62a15",
+  "d": [
+   480,
+   640
+  ],
+  "v": {
+   "qa-800-6b2b611c-bec19c575b.webp": "1071021a50481d288a92d544e0d35e930b5d4c753875f1e35d2084e21129a4bb",
+   "qa-1600-6b2b611c-060679b2f3.webp": "1071021a50481d288a92d544e0d35e930b5d4c753875f1e35d2084e21129a4bb"
+  }
+ },
  "images/storia/qa-alpha-extra.png": {
   "h": "b4a52110806b3a643cca2c1ca57c8e5eba2c13ca0c0a409cefe3060daf36d9ac",
   "d": [
@@ -67,6 +78,17 @@
   "v": {
    "qa-renamed-800-f596de25-9d23ba3a58.webp": "7e609ea134edc15fed74fed7ccace20279c289446593612e29071b9b2ca8a59f",
    "qa-renamed-1600-f596de25-f475df7193.webp": "38ebf662cb1c6e76d1c942e926faeb085823ce179d84be83114854384de90ee9"
+  }
+ },
+ "images/storia/qa.jpg": {
+  "h": "72cd22e1f8e264f9f161effeb53f16526547e0be969a93b8f8b101edbe9ce31a",
+  "d": [
+   1000,
+   640
+  ],
+  "v": {
+   "qa-800-85c27427-9d23ba3a58.webp": "7e609ea134edc15fed74fed7ccace20279c289446593612e29071b9b2ca8a59f",
+   "qa-1600-85c27427-f475df7193.webp": "38ebf662cb1c6e76d1c942e926faeb085823ce179d84be83114854384de90ee9"
   }
  },
  "roster/images/new_prova.jpg": {

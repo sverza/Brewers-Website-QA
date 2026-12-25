@@ -1,4 +1,15 @@
 {
+ "images/sponsor/qa-moved.jpg": {
+  "h": "6788dd66dbad6fc3231c491b9a19c0533a31b2afd8eac58a76ea17f14cf0f710",
+  "d": [
+   800,
+   1000
+  ],
+  "v": {
+   "qa-moved-900-1f00d0ba-3ea86f32b7.webp": "bbe6f51d2da4f67135f1c52e04415dae91bb77708be2093ba7e7b86b180ae949",
+   "qa-moved-1600-1f00d0ba-1c67fac884.webp": "bbe6f51d2da4f67135f1c52e04415dae91bb77708be2093ba7e7b86b180ae949"
+  }
+ },
  "images/storia/qa-alpha-extra.png": {
   "h": "b4a52110806b3a643cca2c1ca57c8e5eba2c13ca0c0a409cefe3060daf36d9ac",
   "d": [
@@ -25,17 +36,6 @@
    "qa-exif-1600-94f75bff-8e16b03e16.webp": "d4c9b27710991dfb605239a58361a5f6186e0a268ae75badb7283b34f7b6f22d"
   }
  },
- "images/storia/qa-foto-a.jpg": {
-  "h": "2d9a734d5dfc89d289d5c5c5de38fcef7cffbc99e7ed2c1707344bc1005fd97e",
-  "d": [
-   1000,
-   640
-  ],
-  "v": {
-   "qa-foto-a-800-7c5e327f-a7514ef99f.webp": "dbac224d40f7905262507cd5c15e743fd23d046cb5d1317da74b88e580e05966",
-   "qa-foto-a-1600-7c5e327f-7a95fae7db.webp": "01fb3790c455be4746a00e850eb40d85763122ffecfab291eab9bb5629a71387"
-  }
- },
  "images/storia/qa-foto-a.png": {
   "h": "14948f500925e801547b5505d7b2e972d942611642340d63dca7c53095ba3565",
   "d": [
@@ -45,17 +45,6 @@
   "v": {
    "qa-foto-a-800-62075b52-d6fc679bfb.webp": "5ceb7ddf13bb869175dab0c81073ea1fcdfc342c537e5d06f340092102ea6708",
    "qa-foto-a-1600-62075b52-e5366a8fcb.webp": "2b045f0c7662822435ed971fb5bc6307987569529ef5ed256e5b4e94b9311d6d"
-  }
- },
- "images/storia/qa-move.jpg": {
-  "h": "6788dd66dbad6fc3231c491b9a19c0533a31b2afd8eac58a76ea17f14cf0f710",
-  "d": [
-   800,
-   1000
-  ],
-  "v": {
-   "qa-move-800-b25c1fbd-75b2abef50.webp": "bbe6f51d2da4f67135f1c52e04415dae91bb77708be2093ba7e7b86b180ae949",
-   "qa-move-1600-b25c1fbd-1c67fac884.webp": "bbe6f51d2da4f67135f1c52e04415dae91bb77708be2093ba7e7b86b180ae949"
   }
  },
  "images/storia/qa-p3.jpg": {

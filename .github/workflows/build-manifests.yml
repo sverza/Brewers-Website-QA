@@ -53,6 +53,7 @@ permissions:
   contents: write
   pages: write
   deployments: read
+  actions: read
 
 concurrency:
   group: public-static-publication

@@ -70,8 +70,15 @@
   }
  },
  "roster/images/new_broken.jpg": {
-  "h": "f905923d6dec117507cb7bcabfa94e046b57c37aa023cfb612166477d76912e7",
-  "x": "il file non è un’immagine JPEG, PNG o WebP leggibile"
+  "h": "baaa509fe4818e4fcd4f5e4af103ea54bf6e9eee61985ac70a1185f7880f6f5c",
+  "d": [
+   480,
+   640
+  ],
+  "v": {
+   "new-broken-360-d17dcd12-14cf8f395b.webp": "db8169ed05bfb3d8252f135ef1f47f254088d48c8581c375ae33bfe50cafc6c5",
+   "new-broken-760-d17dcd12-af9efb87b4.webp": "38ecf73098f815a90943e88128bc4fbe31c70acfa8ba35b0a32404e538162160"
+  }
  },
  "roster/images/new_prova.jpg": {
   "h": "59c1978bd308af7c663538e0996489782ec23c78a46b2a96892836bcc7b62a15",

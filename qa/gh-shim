@@ -2,7 +2,13 @@
 set -euo pipefail
 test "$GITHUB_REPOSITORY" = "sverza/Brewers-Website-QA"
 test "$1" = api
-if [[ "$*" != *"repos/sverza/Brewers-Website-QA/pages/builds"* ]]; then exit 94; fi
+if [[ "$*" != *"repos/sverza/Brewers-Website-QA/pages/builds"* ]]; then
+  test "$#" -eq 2
+  case "$2" in
+    repos/sverza/Brewers-Website-QA/deployments*|repos/sverza/Brewers-Website-QA/commits/*|repos/sverza/Brewers-Website-QA/pages) ;;
+    *) exit 94;;
+  esac
+fi
 # Record the exact operation without logging headers or credentials.
 printf '%s
 ' "$*" >> "$RUNNER_TEMP/qa-api-calls"
@@ -14,10 +20,30 @@ if [[ "$*" == *"builds/latest"* ]]; then
     get404) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo 'HTTP 404 (QA injected)' >&2; exit 1; fi;;
     old_build|lost_post|advance_during_post) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "built 1111111111111111111111111111111111111111"; exit 0; fi;;
     denied_post) echo "built 1111111111111111111111111111111111111111"; exit 0;;
-    errored_build) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "errored $("$QA_REAL_GIT" rev-parse HEAD)"; exit 0; fi;;
+    errored_build|proof_*) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "errored $("$QA_REAL_GIT" rev-parse HEAD)"; exit 0; fi;;
     advance_during_get) if [ ! -e "$RUNNER_TEMP/qa-advanced" ]; then bash qa/advance.sh >&2; fi;;
     lost_post_stale) if [ ! -e "$RUNNER_TEMP/post-made" ]; then echo "built 1111111111111111111111111111111111111111"; exit 0; fi; if [ -e "$RUNNER_TEMP/post-made" ] && [ ! -e "$RUNNER_TEMP/stale-once" ]; then touch "$RUNNER_TEMP/stale-once"; echo "built 1111111111111111111111111111111111111111"; exit 0; fi;;
   esac
+elif [[ "$2" == *"/deployments?"* ]]; then
+  if [ "$QA_FAULT" = proof_api_unavailable ]; then echo 'HTTP 503 (QA injected)' >&2; exit 1; fi
+elif [[ "$2" == *"/statuses?"* ]]; then
+  if [ "$QA_FAULT" = proof_failed_deployment ]; then
+    "$QA_REAL_GH" "$@" | jq '.[0].state="failure"'
+    exit 0
+  fi
+  if [ "$QA_FAULT" = proof_advance ]; then
+    calls="$RUNNER_TEMP/qa-proof-status-calls"
+    n=0; if [ -e "$calls" ]; then n=$(cat "$calls"); fi
+    echo "$((n+1))" > "$calls"
+    if [ "$n" = 1 ]; then
+      "$QA_REAL_GH" "$@"
+      bash qa/advance.sh >&2
+      exit 0
+    fi
+  fi
+elif [[ "$2" == *"/commits/"* ]] && [ "$QA_FAULT" = proof_wrong_bytes ]; then
+  "$QA_REAL_GH" "$@" | jq '.files += [{"filename":"qa-a.html","status":"removed"}]'
+  exit 0
 elif [[ "$*" == *"POST"* ]]; then
   touch "$RUNNER_TEMP/post-made"
   if [[ "$QA_FAULT" == lost_post* ]]; then
